@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env*
+*.zip
+*.pkl
+*.safetensors
+*.joblib
+*.jsonl
+*.tsv
+*.npy
+*.npz
+checkpoints/
+outputs/

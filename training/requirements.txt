@@ -1,0 +1,11 @@
+# Distributed training environment (NGC PyTorch 25.08, Python 3.12)
+torch==2.8.0
+numpy==2.2.6
+transformers==4.57.0
+tokenizers==0.22.1
+accelerate==1.10.1
+peft==0.17.1
+safetensors==0.6.2
+PyYAML==6.0.2
+tqdm==4.67.1
+# Install flash-attn==2.7.4 matching the host CUDA build separately.

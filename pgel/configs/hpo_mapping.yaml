@@ -1,0 +1,44 @@
+hpo_resource:
+  path: data/hp.json
+  format: json
+  cache_embeddings: data/hp_terms_embeddings.npy
+candidate_generation:
+  embedding_top_k: 25
+  include_priors: true
+embedding_model:
+  name: cambridgeltl/SapBERT-from-PubMedBert-fulltext
+  device: cpu
+  progress_bar: true
+  multi_gpu_devices: []
+  similarity_device: cpu
+fusion:
+  lexical_weight: 0.1
+  embedding_weight: 0.7
+  cross_weight: 0.2
+  prior_weight: 0.1
+  accept_threshold: 0.58
+  review_threshold: 0.4
+ontology:
+  enable: true
+  depth_weight: 0.1
+  root_id: HP:0000118
+output_options:
+  keep_top_k: 3
+  add_review_flag: true
+  write_candidates: true
+embedding_index:
+  label_only: false
+  min_syn_len: 3
+lexical:
+  enable: true
+  analyzer: word
+  ngram_range:
+  - 1
+  - 2
+  top_k: 100
+reranker:
+  enabled: true
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  device: cpu
+  batch_size: 128
+  max_length: 128

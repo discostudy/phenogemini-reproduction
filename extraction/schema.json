@@ -1,0 +1,161 @@
+{
+  "type": "object",
+  "properties": {
+    "document_info": {
+      "type": "object",
+      "properties": {
+        "file_name": {
+          "type": "string"
+        },
+        "total_patients_found": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extraction_confidence": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_name",
+        "total_patients_found",
+        "extraction_confidence",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "patients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "patient_id": {
+            "type": "string"
+          },
+          "demographics": {
+            "type": "object",
+            "properties": {
+              "age": {
+                "type": "string"
+              },
+              "sex": {
+                "type": "string"
+              },
+              "ethnicity": {
+                "type": "string"
+              },
+              "nationality": {
+                "type": "string"
+              },
+              "occupation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "age",
+              "sex",
+              "ethnicity",
+              "nationality",
+              "occupation"
+            ],
+            "additionalProperties": false
+          },
+          "phenotypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "genotype": {
+            "type": "object",
+            "properties": {
+              "gene": {
+                "type": "string"
+              },
+              "testing_method": {
+                "type": "string"
+              },
+              "variants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "transcript": {
+                      "type": "string"
+                    },
+                    "hgvs_cdna": {
+                      "type": "string"
+                    },
+                    "hgvs_protein": {
+                      "type": "string"
+                    },
+                    "reference_genome": {
+                      "type": "string"
+                    },
+                    "chromosomal_position": {
+                      "type": "string"
+                    },
+                    "zygosity": {
+                      "type": "string"
+                    },
+                    "compound_heterozygous": {
+                      "type": "string"
+                    },
+                    "compound_heterozygous_phase": {
+                      "type": "string"
+                    },
+                    "inheritance_pattern": {
+                      "type": "string"
+                    },
+                    "pathogenicity": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "transcript",
+                    "hgvs_cdna",
+                    "hgvs_protein",
+                    "reference_genome",
+                    "chromosomal_position",
+                    "zygosity",
+                    "compound_heterozygous",
+                    "compound_heterozygous_phase",
+                    "inheritance_pattern",
+                    "pathogenicity"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "gene",
+              "testing_method",
+              "variants"
+            ],
+            "additionalProperties": false
+          },
+          "diagnosis": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_id",
+          "demographics",
+          "phenotypes",
+          "genotype",
+          "diagnosis"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "document_info",
+    "patients"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhenoGemini extraction schema"
+}
